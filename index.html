@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МИЕТТА — именные кожаные чехлы и аксессуары</title>
+<meta name="description" content="МИЕТТА — ты искусство. Кожаные чехлы, брелоки и аксессуары с твоими инициалами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Novelist";src:url(fonts/novelist.woff2) format("woff2");font-display:swap}
+:root{
+  --milk:#f9f2e3;
+  --paper:#fbf7ee;
+  --cocoa:#85645b;
+  --ink:#4a3a34;
+  --sky:#bdd3e4;
+  --sky-deep:#9fbdd6;
+  --sand:#e9dcc6;
+  --line:rgba(133,100,91,.28);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--milk);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+.display{font-family:Novelist,Cormorant,serif;font-weight:400;letter-spacing:.01em;color:var(--cocoa);line-height:.95}
+
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:72px;background:var(--milk);border-radius:0 0 40px 40px;box-shadow:0 0 12px rgba(133,100,91,.55);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px}
+.bar nav{display:flex;gap:28px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.bar nav:last-child{justify-content:flex-end}
+.bar a{color:var(--cocoa);text-decoration:none;transition:opacity .2s}
+.bar a:hover{opacity:.6}
+.bar .logo img{height:26px;width:auto}
+
+.hero{position:relative;height:100svh;min-height:620px;max-height:900px;overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;inset:-30px;background:url(img/landscape.webp) center 60%/cover;filter:blur(7px) saturate(.75);z-index:-2}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,242,227,.55),rgba(249,242,227,.1) 45%,rgba(249,242,227,.35)),var(--noise)}
+.hero__title{position:absolute;left:50%;top:clamp(96px,15vh,140px);transform:translateX(-50%);white-space:nowrap;font-size:clamp(64px,11.4vw,168px);z-index:-1}
+.hero__stage{position:absolute;left:50%;top:50%;width:min(760px,92vw);height:min(440px,54vh);transform:translate(-50%,-47%)}
+.hero__stage img{position:absolute;filter:drop-shadow(0 18px 22px rgba(74,58,52,.28))}
+.obj-case{height:100%;width:auto;left:50%;top:0;transform:translateX(-50%) rotate(-4deg);animation:float 7s ease-in-out infinite}
+.obj-heart{height:64%;left:9%;top:24%;transform-origin:70% 0;animation:sway 6s ease-in-out infinite}
+.obj-card{width:27%;right:6%;top:40%;transform:rotate(9deg);animation:float 8s ease-in-out -2s infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes sway{0%,100%{rotate:-3deg}50%{rotate:4deg}}
+.hero__foot{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 16px}
+.hero__foot p{max-width:440px;font-size:15px;color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;border-radius:999px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--cocoa);transition:background .25s,color .25s,transform .25s}
+.btn--fill{background:var(--cocoa);color:var(--milk)}
+.btn--fill:hover{background:var(--ink);border-color:var(--ink)}
+.btn--line{background:rgba(249,242,227,.7);color:var(--cocoa);backdrop-filter:blur(6px)}
+.btn--line:hover{background:var(--milk)}
+.btn:active{transform:scale(.97)}
+
+.make{position:relative;padding:110px 40px 120px;background:var(--paper) repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 104px)}
+.make::before{content:"";position:absolute;inset:0;background:var(--noise);pointer-events:none}
+.make__head{position:relative;text-align:center;margin-bottom:56px}
+.make__head h2{font-size:clamp(48px,6vw,84px)}
+.make__head p{margin-top:16px;font-size:16px;color:var(--ink)}
+.folder{position:relative;max-width:1080px;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(74,58,52,.12))}
+.tabs{display:flex;padding-left:24px;gap:0}
+.tab{position:relative;height:52px;padding:0 34px;border:0;border-radius:22px 22px 0 0;background:#cfe0ec;color:var(--cocoa);font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-right:-6px;transition:background .2s}
+.tab[aria-selected=true]{background:var(--sky);z-index:1}
+.tab:hover{background:var(--sky)}
+.folder__body{position:relative;background:var(--sky);border-radius:0 18px 18px 18px;padding:48px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.folder__body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);opacity:.9;pointer-events:none}
+
+.preview{position:relative;display:grid;place-items:center;min-height:520px}
+.preview .stamp{position:absolute;width:370px;height:468px;background:url(img/stamp.webp) center/contain no-repeat;transform:rotate(-5deg);filter:drop-shadow(0 6px 10px rgba(74,58,52,.15))}
+.preview .prod{position:relative;width:214px;height:auto;transform:rotate(3deg);filter:drop-shadow(0 22px 24px rgba(30,30,40,.3))}
+.preview .prod[data-p=card]{width:230px}
+.preview .prod[data-p=key]{width:280px}
+.preview .prod[data-p=bag]{width:300px;transform:rotate(-2deg)}
+.preview[data-p=key] .star{display:none}
+.preview .star{position:absolute;right:4%;top:-6%;width:84px;transform:rotate(12deg);filter:drop-shadow(0 8px 10px rgba(74,58,52,.2))}
+
+.opts{position:relative;display:grid;gap:28px}
+.opt h3{font:600 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:42px;padding:0 20px;border-radius:999px;border:1px solid rgba(133,100,91,.35);background:rgba(251,247,238,.6);cursor:pointer;font-size:14px;transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--cocoa)}
+.chip[aria-pressed=true]{background:var(--milk);border-color:var(--cocoa);box-shadow:inset 0 0 0 1px var(--cocoa)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;transition:transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--cocoa)}
+.sw-name{margin-top:10px;font-size:14px;color:var(--ink);min-height:1.5em}
+.field{display:flex;align-items:center;gap:14px}
+.field input{width:180px;height:50px;border-radius:12px;border:1px solid rgba(133,100,91,.35);background:var(--milk);padding:0 18px;font:500 22px/1 Cormorant,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--cocoa)}
+.field small{font-size:13px;color:rgba(74,58,52,.7)}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.send p{font-size:14px;color:var(--ink);max-width:260px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--milk);padding:14px 22px;border-radius:999px;font-size:14px;transition:.3s;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+.wrap{max-width:1200px;margin:0 auto}
+.rv{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s ease}
+.rv.in{opacity:1;translate:0 0}
+.no-js .rv{opacity:1;translate:0 0}
+
+.aes{position:relative;padding:120px 40px 130px;background:var(--milk);overflow:hidden;isolation:isolate}
+.aes::before{content:"";position:absolute;inset:0;background:var(--noise);z-index:-1}
+.aes__burst{position:absolute;width:900px;left:50%;top:52%;translate:-50% -50%;z-index:-1;opacity:.55}
+.aes__head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:72px}
+.aes__head h2{font-size:clamp(48px,6.4vw,92px)}
+.aes__head p{font-size:16px;max-width:400px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.cat{display:block;text-decoration:none;color:inherit;text-align:center}
+.cat:nth-child(1){rotate:-3deg}.cat:nth-child(2){rotate:2deg;translate:0 26px}.cat:nth-child(3){rotate:-2deg}.cat:nth-child(4){rotate:3deg;translate:0 26px}
+.stampbox{position:relative;aspect-ratio:295/373;background:url(img/stamp.webp) center/100% 100% no-repeat;filter:drop-shadow(0 12px 18px rgba(74,58,52,.18));transition:transform .4s ease}
+.stampbox img{position:absolute;inset:10.5% 11.5%;width:77%;height:79%;object-fit:cover}
+.cat:hover .stampbox{transform:translateY(-8px) rotate(-1.5deg)}
+.cat b{display:block;margin-top:20px;font:400 30px/1 Novelist,serif;color:var(--cocoa);letter-spacing:.02em}
+.cat span{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+
+.about{position:relative;padding:130px 40px;background:var(--paper)}
+.about::before{content:"";position:absolute;inset:0;background:var(--noise);pointer-events:none}
+.about .wrap{position:relative;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:56px;align-items:center}
+.pola{position:relative;background:#fffdf8;padding:12px 12px 46px;box-shadow:0 14px 30px rgba(74,58,52,.16)}
+.pola img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pola figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:italic 500 19px/1 Cormorant,serif;color:var(--cocoa)}
+.tape{position:absolute;width:110px;height:30px;background:rgba(189,211,228,.75);top:-14px;left:50%;translate:-50% 0;rotate:-4deg;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tape::after{content:"";position:absolute;inset:0;background:var(--noise)}
+.about__l .pola{rotate:-4deg}
+.about__r{display:grid;gap:0}
+.about__r .pola:first-child{rotate:3deg;width:82%;justify-self:end}
+.about__r .pola:last-child{rotate:-3deg;width:72%;margin-top:-70px}
+.about__t h2{font-size:clamp(44px,4.6vw,68px);margin-bottom:28px}
+.about__t p{margin-bottom:16px}
+.about__t blockquote{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font:italic 500 30px/1.2 Cormorant,serif;color:var(--cocoa)}
+
+.cat-sec{padding:110px 40px 120px;background:var(--sky)}
+.panel{position:relative;max-width:1260px;margin:0 auto;background:var(--milk);border-radius:40px;padding:64px 56px 72px}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);pointer-events:none}
+.panel__head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.panel__head h2{font-size:clamp(46px,5.6vw,80px)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.card{display:flex;flex-direction:column}
+.card .pola{padding:10px 10px 0;transition:rotate .35s ease,translate .35s ease}
+.card:nth-child(odd) .pola{rotate:-1.2deg}.card:nth-child(even) .pola{rotate:1.2deg}
+.card:hover .pola{rotate:0deg;translate:0 -6px}
+.card .pola img{aspect-ratio:4/5}
+.card h3{margin-top:22px;font:400 28px/1 Novelist,serif;color:var(--cocoa);letter-spacing:.02em}
+.card p{margin-top:8px;font-size:14px;line-height:1.45;flex:1}
+.card .price{margin-top:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cocoa)}
+.card .btn{margin-top:16px;height:44px;font-size:12px;padding:0 22px;align-self:flex-start}
+
+.fin{position:relative;padding:130px 40px;background:var(--milk);overflow:hidden}
+.fin::before{content:"";position:absolute;inset:0;background:var(--noise);pointer-events:none}
+.fin .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.fin h2{font-size:clamp(46px,5.4vw,82px);margin-bottom:26px}
+.fin p{max-width:440px;margin-bottom:14px}
+.fin .btn{margin-top:18px}
+.fin__pic{position:relative;justify-self:center;width:min(380px,90%)}
+.fin__pic .pola{rotate:3deg}
+.fin__pic .star2{position:absolute;width:96px;left:-50px;top:-30px;rotate:-14deg;filter:drop-shadow(0 8px 10px rgba(74,58,52,.2))}
+
+.foot{background:var(--cocoa);color:var(--milk);padding:72px 40px 36px;border-radius:40px 40px 0 0}
+.foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.foot__logo{display:block;width:150px;height:auto;color:var(--milk)}
+.foot__slogan{margin-top:16px;font:italic 500 22px/1.2 Cormorant,serif;opacity:.9}
+.foot h4{font:600 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a{color:var(--milk);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.foot a:hover{border-color:currentColor}
+.foot__bottom{max-width:1200px;margin:56px auto 0;padding-top:24px;border-top:1px solid rgba(249,242,227,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.7}
+
+@media (max-width:1024px){
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .about .wrap{grid-template-columns:1fr 1fr}
+  .about__t{grid-column:1/-1;order:-1}
+}
+@media (max-width:860px){
+  .aes,.about,.fin{padding:84px 16px}
+  .cat-sec{padding:72px 12px 80px}
+  .aes__head{grid-template-columns:1fr;gap:16px;margin-bottom:44px}
+  .aes__burst{width:640px}
+  .cats{gap:28px 18px}
+  .cat b{font-size:21px;margin-top:14px}
+  .cat span{font-size:10px}
+  .about .wrap{gap:36px 20px}
+  .about__t blockquote{font-size:25px}
+  .panel{padding:40px 18px 48px;border-radius:28px}
+  .grid{gap:32px 14px}
+  .card h3{font-size:21px;margin-top:16px}
+  .card p{font-size:13px}
+  .card .price{font-size:11px}
+  .card .btn{height:40px;padding:0 14px;font-size:10.5px;letter-spacing:.1em}
+  .fin .wrap{grid-template-columns:1fr;gap:56px}
+  .fin__pic .star2{width:70px;left:-20px}
+  .foot{padding:56px 20px 28px;border-radius:28px 28px 0 0}
+  .foot .wrap{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .foot .wrap>div:first-child{grid-column:1/-1}
+}
+
+@media (max-width:860px){
+  .bar{height:60px;padding:0 20px;grid-template-columns:auto 1fr auto;border-radius:0 0 28px 28px}
+  .bar nav:first-child{display:none}
+  .bar .logo{grid-column:2;justify-self:center}
+  .bar nav:last-child a:not(.ig){display:none}
+  .bar .logo img{height:22px}
+  .hero{min-height:640px}
+  .hero__title{top:100px;font-size:clamp(46px,14vw,70px);white-space:normal;text-align:center;width:100%;line-height:.92}
+  .hero__stage{top:max(150px,calc(50% - 250px));transform:translateX(-50%);height:min(400px,calc(100svh - 420px));min-height:300px;width:100vw}
+  .obj-heart{left:2%;top:30%;height:52%}
+  .obj-card{right:4%;width:27%;top:44%}
+  .hero__foot p{font-size:14px;max-width:330px}
+  .btn{height:48px;padding:0 22px}
+  .make{padding:80px 16px 90px}
+  .make__head{margin-bottom:36px}
+  .tabs{padding-left:0}
+  .tab{flex:1 1 auto;min-width:0;padding:0 4px;height:44px;font-size:clamp(9px,2.75vw,11px);letter-spacing:.03em;margin-right:-3px;border-radius:16px 16px 0 0}
+  .tab:last-child{margin-right:0}
+  .folder__body{border-radius:0 0 14px 14px!important}
+  .folder__body{grid-template-columns:1fr;padding:28px 20px 32px;gap:28px;border-radius:0 14px 14px 14px}
+  .preview{min-height:400px}
+  .preview .stamp{width:min(280px,76vw);height:auto;aspect-ratio:295/373}
+  .preview .prod{width:158px}
+  .preview .prod[data-p=card],.preview .prod[data-p=key]{width:170px}
+  .preview .prod[data-p=bag]{width:220px}
+  .preview .star{width:60px;right:2%}
+}
+@media (max-width:400px){
+  .btns .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <nav><a href="#catalog">Каталог</a><a href="#make">Создать своё</a></nav>
+  <a class="logo" href="#top" aria-label="МИЕТТА"><img src="img/logo.svg" alt="МИЕТТА" width="187" height="43"></a>
+  <nav><a href="#about">О бренде</a><a class="ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__bg"></div>
+  <h1 class="hero__title display">ТЫ ИСКУССТВО</h1>
+  <div class="hero__stage" aria-hidden="true">
+    <img class="obj-heart" src="img/heart.webp" alt="">
+    <img class="obj-case" src="img/case-horses.webp" alt="">
+    <img class="obj-card" src="img/cardholder.webp" alt="">
+  </div>
+  <div class="hero__foot">
+    <p>Кожаные чехлы и аксессуары с твоими инициалами — каждое изделие делаем под тебя.</p>
+    <div class="btns">
+      <a class="btn btn--fill" href="#make">Создать своё</a>
+      <a class="btn btn--line" href="#catalog">Смотреть каталог</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="aes" id="aesthetic">
+  <svg class="aes__burst" viewBox="0 0 1431.77 1312.32" aria-hidden="true">
+<path id="Star 1" d="M715.883 0L767.056 518.87L1158.32 125.315L849.856 571.31L1431.77 453.395L881.482 656.16L1431.77 858.925L849.856 741.01L1158.32 1187L767.056 793.45L715.883 1312.32L664.71 793.45L273.443 1187L581.91 741.01L0 858.925L550.284 656.16L0 453.395L581.91 571.31L273.443 125.315L664.71 518.87L715.883 0Z" fill="#bdd3e4"/>
+</svg>
+
+  <div class="wrap">
+    <div class="aes__head rv">
+      <h2 class="display">ЭСТЕТИКА<br>В КАЖДОЙ ДЕТАЛИ</h2>
+      <p>Вещи на каждый день: кожа, аккуратная строчка и твои инициалы. Выбирай, с чего начать.</p>
+    </div>
+    <div class="cats">
+      <a class="cat rv" href="#catalog" data-filter="case"><div class="stampbox"><img src="img/l-horses.webp" alt="Кожаный чехол с инициалами" loading="lazy"></div><b>ЧЕХЛЫ</b><span>Смотреть</span></a>
+      <a class="cat rv" href="#catalog" data-filter="card"><div class="stampbox"><img src="img/c-card.webp" alt="Магнитный кожаный картхолдер" loading="lazy"></div><b>КАРТХОЛДЕРЫ</b><span>Смотреть</span></a>
+      <a class="cat rv" href="#catalog" data-filter="key"><div class="stampbox"><img src="img/l-tea.webp" alt="Кожаный брелок-сердце с инициалами" loading="lazy"></div><b>БРЕЛОКИ</b><span>Смотреть</span></a>
+      <a class="cat rv" href="#catalog" data-filter="bag"><div class="stampbox"><img src="img/photo-bag.webp" alt="Кожаная косметичка с инициалами" loading="lazy"></div><b>КОСМЕТИЧКИ</b><span>Смотреть</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about__l rv"><figure class="pola"><i class="tape"></i><img src="img/l-night.webp" alt="Чехол МИЕТТА в руке" loading="lazy"><figcaption>R.R</figcaption></figure></div>
+    <div class="about__t rv">
+      <h2 class="display">БОЛЬШЕ,<br>ЧЕМ АКСЕССУАРЫ</h2>
+      <p>МИЕТТА родилась из любви к деталям и желания выражать себя через привычные вещи.</p>
+      <p>Индивидуальность — в мелочах: в цвете, фактуре, любимом рисунке или паре букв, которые что-то значат только для тебя.</p>
+      <blockquote>Не следовать за стилем, а создавать свой.</blockquote>
+    </div>
+    <div class="about__r rv">
+      <figure class="pola"><img src="img/l-henna.webp" alt="" loading="lazy"></figure>
+      <figure class="pola"><i class="tape"></i><img src="img/l-bow.webp" alt="Упаковка МИЕТТА с лентами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <div class="make__head">
+    <h2 class="display">СОЗДАНО ДЛЯ ТЕБЯ</h2>
+    <p>Выбери изделие, цвет и впиши свои инициалы.</p>
+  </div>
+
+  <div class="folder">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="case">Чехол</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="card">Картхолдер</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="key">Брелок</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="bag">Косметичка</button>
+    </div>
+    <div class="folder__body">
+      <div class="preview">
+        <div class="stamp"></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="t"/>
+              <feDiffuseLighting in="t" surfaceScale="3.2" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+              <feComposite in="l" in2="SourceGraphic" operator="in" result="lc"/>
+              <feBlend in="SourceGraphic" in2="lc" mode="multiply"/>
+            </filter>
+            <filter id="grainSoft" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="t"/>
+              <feDiffuseLighting in="t" surfaceScale="2" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting>
+              <feComponentTransfer in="l" result="ls"><feFuncR type="linear" slope=".32" intercept=".7"/><feFuncG type="linear" slope=".32" intercept=".7"/><feFuncB type="linear" slope=".32" intercept=".7"/></feComponentTransfer>
+              <feComposite in="ls" in2="SourceGraphic" operator="in" result="lc"/>
+              <feBlend in="SourceGraphic" in2="lc" mode="multiply"/>
+            </filter>
+            <pattern id="croco" width="64" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(-2) scale(1.45 2.05)">
+              <path d="M2 3h26c3 0 4 2 4 5v18c0 3-2 5-5 5H4c-2 0-3-1-3-3V6c0-2 1-3 1-3z M35 2h26c2 0 3 1 3 3v21c0 2-1 4-4 4H36c-2 0-4-2-4-4V6c0-3 1-4 3-4z M-14 33h30c2 0 3 2 3 4v17c0 2-1 3-3 3h-30z M19 33h28c3 0 4 1 4 4v17c0 2-2 3-4 3H21c-2 0-3-1-3-3V36c0-2 0-3 1-3z M52 33h30v24H54c-2 0-3-1-3-3V37c0-3 0-4 1-4z" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.3"/>
+              <path d="M5 6h20M38 5h20M22 36h22M-10 36h22M55 36h22" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" stroke-linecap="round"/>
+            </pattern>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8b"/><stop offset=".45" stop-color="#c9a046"/><stop offset=".7" stop-color="#f3d886"/><stop offset="1" stop-color="#a77f2c"/></linearGradient>
+            <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".45" stop-color="#aeb3b8"/><stop offset=".7" stop-color="#eef0f2"/><stop offset="1" stop-color="#8d9298"/></linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+            <mask id="cut"><rect width="300" height="600" fill="#fff"/><rect x="24" y="22" width="122" height="128" rx="32" fill="#000"/></mask>
+            <clipPath id="body"><rect x="4" y="4" width="292" height="592" rx="50"/></clipPath>
+          </defs></svg>
+        <svg class="prod" data-p="case" viewBox="0 0 300 600" aria-label="Чехол">
+          <rect x="20" y="18" width="130" height="136" rx="34" fill="#d8d8db"/>
+          <g fill="#151517" stroke="#5c5c60" stroke-width="3"><circle cx="58" cy="56" r="21"/><circle cx="58" cy="116" r="21"/><circle cx="112" cy="86" r="21"/></g>
+          <circle cx="112" cy="40" r="6" fill="#f1e6c8"/>
+          <g mask="url(#cut)">
+            <rect class="lth" x="4" y="4" width="292" height="592" rx="50" fill="#1e2a4f" filter="url(#grain)"/>
+            <rect id="crocoLayer" x="4" y="4" width="292" height="592" rx="50" fill="url(#croco)" opacity="0" clip-path="url(#body)"/>
+            <rect x="4" y="4" width="292" height="592" rx="50" fill="url(#sheen)"/>
+            <rect x="5" y="5" width="290" height="590" rx="49" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+          </g>
+          <rect x="24" y="22" width="122" height="128" rx="32" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+          <text class="ini" x="150" y="232" text-anchor="middle" font-family="Cormorant, serif" font-weight="600" font-size="40" letter-spacing="3" fill="url(#gold)">S.A</text>
+        </svg>
+        <svg class="prod" data-p="card" viewBox="0 0 300 400" aria-label="Картхолдер" hidden>
+          <rect class="lth" x="20" y="10" width="260" height="380" rx="40" fill="#1e2a4f" filter="url(#grain)"/>
+          <rect x="20" y="10" width="260" height="380" rx="40" fill="url(#sheen)"/>
+          <path class="lth" d="M20 86 Q20 64 42 64 H214 Q228 64 236 52 Q244 40 258 40 Q280 40 280 62 V350 Q280 390 240 390 H60 Q20 390 20 350Z" fill="#1e2a4f" filter="url(#grain)"/>
+          <path d="M20 86 Q20 64 42 64 H214 Q228 64 236 52 Q244 40 258 40 Q280 40 280 62 V350 Q280 390 240 390 H60 Q20 390 20 350Z" fill="url(#sheen)" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+          <path d="M34 90 Q34 78 46 78 H214 Q232 78 242 64 Q248 54 258 54 Q266 54 266 64 V348 Q266 376 238 376 H62 Q34 376 34 348Z" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-dasharray="7 5"/>
+          <text class="ini" x="150" y="250" font-size="38" font-family="Cormorant, serif" font-weight="600" letter-spacing="3" text-anchor="middle" fill="url(#gold)">S.A</text>
+        </svg>
+        <svg class="prod" data-p="key" viewBox="0 0 300 440" aria-label="Брелок" hidden>
+          <path class="lth" d="M196 6 L210 12 L162 214 L146 210Z" fill="#1e2a4f" filter="url(#grain)"/>
+          <path d="M196 6 L210 12 L162 214 L146 210Z" fill="#000" fill-opacity=".12"/>
+          <g class="shape-star">
+            <path class="lth" d="M150 182 L178 260 L262 262 L196 312 L220 394 L150 346 L80 394 L104 312 L38 262 L122 260Z" fill="#1e2a4f" filter="url(#grain)"/>
+            <path d="M150 182 L178 260 L262 262 L196 312 L220 394 L150 346 L80 394 L104 312 L38 262 L122 260Z" fill="url(#sheen)" stroke="#000" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M150 204 L171 266 L238 268 L185 307 L204 372 L150 334 L96 372 L115 307 L62 268 L129 266Z" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="1.8" stroke-dasharray="6 5" stroke-linejoin="round"/>
+          </g>
+          <g class="shape-heart" hidden>
+            <path class="lth" d="M150 416 C70 360 34 318 34 270 C34 232 62 206 96 206 C120 206 140 220 150 240 C160 220 180 206 204 206 C238 206 266 232 266 270 C266 318 230 360 150 416Z" fill="#1e2a4f" filter="url(#grain)"/>
+            <path d="M150 416 C70 360 34 318 34 270 C34 232 62 206 96 206 C120 206 140 220 150 240 C160 220 180 206 204 206 C238 206 266 232 266 270 C266 318 230 360 150 416Z" fill="url(#sheen)" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+            <path d="M150 396 C82 346 50 312 50 272 C50 242 72 222 98 222 C120 222 138 236 150 258 C162 236 180 222 202 222 C228 222 250 242 250 272 C250 312 218 346 150 396Z" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="1.8" stroke-dasharray="6 5"/>
+          </g>
+          <circle cx="155" cy="212" r="7" fill="#000" fill-opacity=".35"/>
+          <text class="ini" x="150" y="306" font-size="30" font-family="Cormorant, serif" font-weight="600" letter-spacing="3" text-anchor="middle" fill="url(#gold)">S.A</text>
+        </svg>
+        <svg class="prod" data-p="bag" viewBox="0 0 340 380" aria-label="Косметичка" hidden>
+          <path class="lth-stroke" d="M104 112 C104 30 236 30 236 112" fill="none" stroke="#1e2a4f" stroke-width="16" stroke-linecap="round"/>
+          <path d="M104 112 C104 30 236 30 236 112" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="16" stroke-linecap="round"/>
+          <path class="lth" d="M28 150 Q28 104 70 104 H270 Q312 104 312 150 V330 Q312 362 280 366 Q170 380 60 366 Q28 362 28 330Z" fill="#1e2a4f" filter="url(#grain)"/>
+          <path d="M28 150 Q28 104 70 104 H270 Q312 104 312 150 V330 Q312 362 280 366 Q170 380 60 366 Q28 362 28 330Z" fill="url(#sheen)" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+          <path d="M28 160 Q170 172 312 160" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
+          <path d="M28 166 Q170 178 312 166" fill="none" stroke="#c9ccd0" stroke-width="5" stroke-dasharray="2 2"/>
+          <g fill="url(#silver)" stroke="#6d7277" stroke-width="1"><rect x="150" y="166" width="11" height="34" rx="3"/><rect x="166" y="166" width="11" height="34" rx="3"/></g>
+          <text class="ini" x="170" y="270" font-size="36" font-family="Cormorant, serif" font-weight="600" letter-spacing="3" text-anchor="middle" fill="url(#gold)">S.A</text>
+        </svg>
+        <img class="star" src="img/star.webp" alt="" aria-hidden="true">
+      </div>
+
+      <div class="opts">
+        <div class="opt" data-for="case">
+          <h3>Кожа</h3>
+          <div class="chips" data-group="tex">
+            <button class="chip" aria-pressed="true" data-v="grain">Зернистая</button>
+            <button class="chip" aria-pressed="false" data-v="croco">Под крокодила</button>
+          </div>
+        </div>
+        <div class="opt" data-for="key" hidden>
+          <h3>Форма</h3>
+          <div class="chips" data-group="shape">
+            <button class="chip" aria-pressed="true" data-v="star">Звезда</button>
+            <button class="chip" aria-pressed="false" data-v="heart">Сердце</button>
+          </div>
+        </div>
+        <div class="opt">
+          <h3>Цвет</h3>
+          <div class="swatches" id="sw"></div>
+          <div class="sw-name" id="swName"></div>
+        </div>
+        <div class="opt">
+          <h3>Инициалы</h3>
+          <div class="field"><input id="iniInput" maxlength="5" value="S.A" autocomplete="off" spellcheck="false"><small>до 5 знаков</small></div>
+        </div>
+        <div class="opt">
+          <h3>Нанесение</h3>
+          <div class="chips" data-group="foil">
+            <button class="chip" aria-pressed="true" data-v="gold">Золото</button>
+            <button class="chip" aria-pressed="false" data-v="silver">Серебро</button>
+          </div>
+        </div>
+        <div class="send">
+          <button class="btn btn--fill" id="order">Заказать в директ</button>
+          <p>Скопируем твой выбор — останется вставить его в сообщение.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat-sec" id="catalog">
+  <div class="panel">
+    <div class="panel__head rv">
+      <h2 class="display">ВЫБЕРИ СВОЁ</h2>
+      <div class="chips" id="filters">
+        <button class="chip" aria-pressed="true" data-f="all">Все</button>
+        <button class="chip" aria-pressed="false" data-f="case">Чехлы</button>
+        <button class="chip" aria-pressed="false" data-f="card">Картхолдеры</button>
+        <button class="chip" aria-pressed="false" data-f="key">Брелоки</button>
+        <button class="chip" aria-pressed="false" data-f="bag">Косметички</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="fin" id="order">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="display">ОСТАВЬ СВОЙ СЛЕД<br>В ДЕТАЛЯХ</h2>
+      <p>МИЕТТА — это вещи, которые отражают тебя.</p>
+      <p>Выбирай готовое изделие или создавай своё — мы сделаем так, чтобы заказ получился особенным.</p>
+      <a class="btn btn--fill" data-ig href="#" target="_blank" rel="noopener">Оформить заказ</a>
+    </div>
+    <div class="fin__pic rv"><figure class="pola"><i class="tape"></i><img src="img/l-bags.webp" alt="Заказы МИЕТТА в подарочных пакетах" loading="lazy"></figure><img class="star2" src="img/star.webp" alt="" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><svg class="foot__logo" viewBox="0 0 187 42.9568" role="img" aria-label="МИЕТТА"><g id="&#208;&#188;&#208;&#184;&#208;&#149;&#209;&#130;&#209;&#130;&#208;&#176;"><path id="Vector" d="M165.254 0L184.438 42.063L187 42.4205V42.9567H178.659V42.4205L181.161 42.2417L172.165 22.0443H156.198L146.903 42.063L150.537 42.3609V42.9567H142.196V42.4205L145.771 42.063L165.254 0ZM164.36 4.52803L156.734 20.9123H171.688L164.36 4.52803Z" fill="currentColor"/><path id="Vector_2" d="M124.861 1.25111H144.582V8.69852H143.986L142.854 2.26396H136.062V42.0629L138.863 42.3608V42.9566H130.521V42.3608L133.322 42.0629V2.26396H126.589L125.457 8.69852H124.861V1.25111Z" fill="currentColor"/><path id="Vector_3" d="M103.335 1.25111H123.056V8.69852H122.46L121.328 2.26396H114.536V42.0629L117.336 42.3608V42.9566H108.995V42.3608L111.795 42.0629V2.26396H105.063L103.931 8.69852H103.335V1.25111Z" fill="currentColor"/><path id="Vector_4" d="M80.5333 1.25111H101.565V8.75811H100.909L99.7774 2.26396H86.0742V17.3375H93.7004L93.9982 12.9287H94.7728L94.8919 23.8912H94.1174L93.7004 18.3504H86.0742V42.0629H99.9562L100.909 36.105H101.565V42.9566H80.5333V42.3608L83.3336 42.0629V2.26396L80.5333 1.8469V1.25111Z" fill="currentColor"/><path id="Vector_5" d="M48.7632 42.9566H43.8181V42.3608L46.6183 42.0629V2.1448L43.8181 1.8469V1.25111H52.1592V1.8469L49.359 2.1448V39.2627L73.1907 1.25111H78.1358V1.8469L75.3356 2.1448V42.0629L78.1358 42.3608V42.9566H69.7947V42.3608L72.5949 42.0629V4.94503L48.7632 42.9566Z" fill="currentColor"/><path id="Vector_6" d="M27.8832 8.39233e-05L38.9054 42.1226L41.7056 42.361V42.9568H33.4837V42.361L36.1051 42.1226L26.5129 5.24306L19.9592 18.4697L12.8096 5.00474L4.64728 42.1226L8.16246 42.361V42.9568H9.15527e-05V42.361L3.57485 42.1226L13.048 0.0596625L20.6741 14.8353L27.8832 8.39233e-05Z" fill="currentColor"/></g></svg><p class="foot__slogan">ты искусство</p></div>
+    <div><h4>Мы в сети</h4><ul><li><a data-ig href="#" target="_blank" rel="noopener">Instagram</a></li><li><a href="#" data-todo>Telegram</a></li></ul></div>
+    <div><h4>Покупателям</h4><ul><li><a href="#" data-todo>Доставка и оплата</a></li><li><a href="#" data-todo>Политика конфиденциальности</a></li></ul></div>
+    <div><h4>Контакты</h4><ul><li><a href="#" data-todo>Контакт</a></li></ul></div>
+  </div>
+  <div class="foot__bottom"><span>© 2026 МИЕТТА</span><span>Шрифт Novelist — Алёна Крачковская, CC BY</span></div>
+</footer>
+
+
+<div class="toast" id="toast">Скопировали — вставь в директ</div>
+
+<script>
+document.documentElement.classList.remove("no-js");
+const COLORS=[
+  ["Тёмно-синий","#1e2a4f"],["Молочный","#f3ecd9"],["Белый","#f6f5f1"],["Пудровый","#e8cfca"],
+  ["Голубой","#a8cbe0"],["Серый","#a6a5a2"],["Мокко","#8b7460"],["Шоколад","#4a2a24"],
+  ["Изумрудный","#1f4a35"],["Чёрный","#1c1c1c"]
+];
+const NAMES={case:"чехол",card:"картхолдер",key:"брелок",bag:"косметичку"};
+const state={p:"case",tex:"grain",shape:"star",color:COLORS[0],foil:"gold",ini:"S.A"};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const sw=$("#sw");
+COLORS.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="sw";b.style.setProperty("--c",c[1]);b.title=c[0];b.setAttribute("aria-label",c[0]);
+  b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{state.color=c;sw.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+  sw.appendChild(b);
+});
+$$(".chips").forEach(g=>g.addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  state[g.dataset.group]=b.dataset.v;render();
+}));
+$$(".tab").forEach(t=>t.onclick=()=>{$$(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));state.p=t.dataset.p;render()});
+$("#iniInput").addEventListener("input",e=>{state.ini=e.target.value.toUpperCase();render()});
+function lum(h){const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8&255)*587)+((n&255)*114))/255000}
+function render(){
+  $$(".prod").forEach(el=>el.toggleAttribute("hidden",el.dataset.p!==state.p));
+  $(".preview").dataset.p=state.p;
+  $$(".opt[data-for]").forEach(el=>el.toggleAttribute("hidden",el.dataset.for!==state.p));
+  const soft=lum(state.color[1])>.55;
+  $$(".lth").forEach(el=>{el.setAttribute("fill",state.color[1]);el.setAttribute("filter",soft?"url(#grainSoft)":"url(#grain)")});
+  $$(".lth-stroke").forEach(el=>el.setAttribute("stroke",state.color[1]));
+  $("#crocoLayer").setAttribute("opacity",state.tex==="croco"?1:0);
+  $(".shape-star").toggleAttribute("hidden",state.shape!=="star");
+  $(".shape-heart").toggleAttribute("hidden",state.shape!=="heart");
+  $$(".ini").forEach(el=>{el.textContent=state.ini;el.setAttribute("fill",`url(#${state.foil})`)});
+  $("#swName").textContent=state.color[0];
+}
+render();
+$("#order").onclick=()=>{
+  const lines=[`Здравствуйте! Хочу ${NAMES[state.p]} МИЕТТА:`];
+  if(state.p==="case")lines.push(`— кожа: ${state.tex==="croco"?"под крокодила":"зернистая"}`);
+  if(state.p==="key")lines.push(`— форма: ${state.shape==="star"?"звезда":"сердце"}`);
+  lines.push(`— цвет: ${state.color[0].toLowerCase()}`,`— инициалы: ${state.ini||"—"} (${state.foil==="gold"?"золото":"серебро"})`);
+  if(state.p==="case")lines.push("— модель телефона: ");
+  order(lines.join("\n"));
+};
+
+const IG="https://instagram.com/";
+document.querySelectorAll("[data-ig]").forEach(a=>a.href=IG);
+const PRODUCTS=[
+  {cat:"case",title:"КОНИ",text:"Чехол из зернистой кожи с рисунком и инициалами",img:"img/c-horses.webp",price:null},
+  {cat:"case",title:"ГОРЫ",text:"Чехол из зернистой кожи с рисунком и инициалами",img:"img/c-mount.webp",price:null},
+  {cat:"case",title:"ЛЕОПАРДЫ",text:"Чехол из зернистой кожи с рисунком и инициалами",img:"img/c-leo.webp",price:null},
+  {cat:"case",title:"КРОКО",text:"Чехол из кожи под крокодила, инициалы фольгой",img:"img/c-croco-navy.webp",price:null},
+  {cat:"case",title:"КЛАССИКА",text:"Однотонный чехол из зернистой кожи с инициалами",img:"img/c-green.webp",price:null},
+  {cat:"card",title:"КАРТХОЛДЕР",text:"Магнитный кожаный картхолдер с инициалами",img:"img/c-card.webp",price:null},
+  {cat:"key",title:"ЗВЕЗДА",text:"Кожаный брелок, можно нанести дизайн",img:"img/c-star.webp",price:null},
+  {cat:"bag",title:"КОСМЕТИЧКА",text:"Цвета по запросу, можно нанести дизайн",img:"img/c-bag.webp",price:null}
+];
+const grid=document.getElementById("grid");
+function fmt(p){return p==null?"Цена по запросу":p.toLocaleString("ru-RU")+" ₽"}
+function drawGrid(f){
+  grid.innerHTML="";
+  PRODUCTS.filter(x=>f==="all"||x.cat===f).forEach(x=>{
+    const el=document.createElement("article");el.className="card";
+    el.innerHTML=`<figure class="pola"><img src="${x.img}" alt="${x.title} — ${x.text}" loading="lazy"></figure><h3>${x.title}</h3><p>${x.text}</p><div class="price">${fmt(x.price)}</div><button class="btn btn--line">Хочу такой</button>`;
+    el.querySelector("button").onclick=()=>order(`Здравствуйте! Хочу «${x.title[0]+x.title.slice(1).toLowerCase()}» МИЕТТА. Мои инициалы: `);
+    grid.appendChild(el);
+  });
+}
+function setFilter(f){document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));drawGrid(f)}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setFilter(b.dataset.f)});
+document.querySelectorAll(".cat[data-filter]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.filter)));
+setFilter("all");
+async function order(msg){
+  try{await navigator.clipboard.writeText(msg)}catch(e){}
+  const t=document.getElementById("toast");t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600);
+  setTimeout(()=>window.open(IG,"_blank","noopener"),700);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
